@@ -1,0 +1,12 @@
+---
+- name: Configure passwordless sudo for ansible user
+  hosts: servers
+  become: yes
+
+  tasks:
+    - name: Allow ansible user passwordless sudo
+      copy:
+        dest: /etc/sudoers.d/ansible
+        content: "ansible ALL=(ALL) NOPASSWD: ALL"
+        mode: '0440'
+        validate: 'visudo -cf %s'

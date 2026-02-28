@@ -1,0 +1,12 @@
+---
+- name: Create ansible automation user
+  hosts: servers
+  become: false
+
+  tasks:
+    - name: Create ansible user
+      user:
+        name: ansible
+        state: present
+        groups: wheel
+        create_home: yes
